@@ -73,3 +73,14 @@
   .hero-photo-wrap { min-height:350px; height:350px; }
   .profile-photo-card { width:min(76%,270px); }
 }
+
+
+/* Floating technology labels around the profile portrait */
+.hero-photo-wrap{overflow:visible}
+.profile-photo-card{position:relative;z-index:1}
+.float-chip{position:absolute;z-index:2;background:rgba(24,36,59,.96);border:1px solid rgba(161,180,230,.28);padding:10px 15px;border-radius:11px;font-size:12px;font-weight:700;letter-spacing:.2px;box-shadow:0 12px 32px rgba(0,0,0,.3);backdrop-filter:blur(8px);white-space:nowrap}
+.chip-java{top:12%;right:2%}
+.chip-spring{top:48%;left:-2%}
+.chip-react{bottom:10%;right:4%}
+@media(max-width:800px){.chip-java{right:3%;top:8%}.chip-spring{left:0}.chip-react{right:5%;bottom:8%}}
+@media(max-width:560px){.float-chip{font-size:11px;padding:8px 11px}.chip-java{right:0;top:5%}.chip-spring{left:-1%;top:46%}.chip-react{right:0;bottom:5%}}
