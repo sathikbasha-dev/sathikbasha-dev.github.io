@@ -84,3 +84,8 @@
 .chip-react{bottom:10%;right:4%}
 @media(max-width:800px){.chip-java{right:3%;top:8%}.chip-spring{left:0}.chip-react{right:5%;bottom:8%}}
 @media(max-width:560px){.float-chip{font-size:11px;padding:8px 11px}.chip-java{right:0;top:5%}.chip-spring{left:-1%;top:46%}.chip-react{right:0;bottom:5%}}
+
+/* Keep Spring Boot label beside the portrait, clear of the face */
+.chip-spring{left:-20%;top:52%;}
+@media(max-width:800px){.chip-spring{left:-20%;top:52%;}}
+@media(max-width:560px){.chip-spring{left:-20%;top:50%;}}
