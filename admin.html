@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>Portfolio Admin | Sathik Basha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <main id="login-screen" class="login-shell">
+    <form id="login-form" class="login-card">
+      <div class="brand-mark">SB</div>
+      <p class="eyebrow">PRIVATE WORKSPACE</p>
+      <h1>Portfolio admin</h1>
+      <p class="muted">Sign in to manage your professional portfolio.</p>
+      <label for="admin-password">Admin password</label>
+      <input id="admin-password" type="password" autocomplete="current-password" required>
+      <button class="button primary" type="submit">Sign in <span>→</span></button>
+      <p id="login-message" class="message" role="status"></p>
+      <a class="back-link" href="./">← Back to public portfolio</a>
+    </form>
+  </main>
+
+  <div id="app" class="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="./admin.html"><span class="brand-mark">SB</span><span>PORTFOLIO ADMIN</span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav id="side-nav">
+        <button class="nav-item active" data-section="overview">▦ <span>Overview</span></button>
+        <button class="nav-item" data-section="profile">◉ <span>Profile</span></button>
+        <button class="nav-item" data-section="employment">▤ <span>Employment</span></button>
+        <button class="nav-item" data-section="projects">▣ <span>Projects</span></button>
+        <button class="nav-item" data-section="skills">⌘ <span>Technical skills</span></button>
+        <button class="nav-item" data-section="certifications">✧ <span>Certifications</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="./" target="_blank" rel="noreferrer">↗ View public portfolio</a>
+        <button id="logout-button" class="logout-button">⇥ Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><p class="eyebrow">MANAGEMENT CONSOLE</p><h1 id="page-title">Overview</h1></div>
+        <span class="online-pill"><i></i> API connected</span>
+      </header>
+
+      <section id="section-overview" class="page-section">
+        <div class="welcome-panel">
+          <div><p class="eyebrow">YOUR PROFESSIONAL PRESENCE</p><h2>Keep your portfolio up to date.</h2><p class="muted">Manage your career details here. Saved changes are stored in your Cloudflare database.</p></div>
+          <span class="welcome-icon">✦</span>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><span>Employment records</span><strong id="count-employment">0</strong><small>Career timeline</small></article>
+          <article class="stat-card"><span>Projects</span><strong id="count-projects">0</strong><small>Work highlights</small></article>
+          <article class="stat-card"><span>Technical skills</span><strong id="count-skills">0</strong><small>Areas of expertise</small></article>
+          <article class="stat-card"><span>Certifications</span><strong id="count-certifications">0</strong><small>Credentials</small></article>
+        </div>
+        <div class="content-card"><h3>Getting started</h3><p class="muted">Choose a section from the sidebar to add or update your information. Your public portfolio will be connected to this data in the next integration step.</p></div>
+      </section>
+
+      <section id="section-profile" class="page-section" hidden>
+        <div class="content-card">
+          <div class="card-heading"><div><h2>Profile details</h2><p class="muted">Your name, headline and professional introduction.</p></div></div>
+          <form id="profile-form" class="form-grid">
+            <label>Full name<input name="full_name" required></label>
+            <label>Professional headline<input name="headline"></label>
+            <label>Email<input name="email" type="email"></label>
+            <label>Location<input name="location"></label>
+            <label class="full-width">Professional summary<textarea name="bio" rows="5"></textarea></label>
+            <div class="form-actions full-width"><button class="button primary" type="submit">Save profile</button><span class="form-message" id="profile-message"></span></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="section-employment" class="page-section" hidden>
+        <div class="content-card">
+          <div class="card-heading"><div><h2>Employment history</h2><p class="muted">Add roles and maintain your career timeline.</p></div></div>
+          <form id="employment-form" class="form-grid data-form">
+            <input type="hidden" name="id">
+            <label>Company<input name="company" required></label>
+            <label>Designation<input name="designation" required></label>
+            <label>Client<input name="client"></label>
+            <label>Start date<input name="start_date" type="date" required></label>
+            <label>End date<input name="end_date" type="date"></label>
+            <label class="check-label"><input name="is_current" type="checkbox" value="1"> Current role</label>
+            <label class="full-width">Description<textarea name="description" rows="3"></textarea></label>
+            <label class="full-width">Technologies (comma separated)<input name="technologies"></label>
+            <div class="form-actions full-width"><button class="button primary" type="submit">Save employment</button><button class="button secondary cancel-edit" type="button">Clear</button><span class="form-message"></span></div>
+          </form>
+        </div>
+        <div class="content-card"><h3>Saved employment</h3><div id="employment-list" class="record-list"></div></div>
+      </section>
+
+      <section id="section-projects" class="page-section" hidden>
+        <div class="content-card">
+          <div class="card-heading"><div><h2>Projects</h2><p class="muted">Showcase your applications and engineering contributions.</p></div></div>
+          <form id="projects-form" class="form-grid data-form">
+            <input type="hidden" name="id">
+            <label>Project name<input name="name" required></label>
+            <label>Start date<input name="start_date" type="date"></label>
+            <label>End date<input name="end_date" type="date"></label>
+            <label class="full-width">Description<textarea name="description" rows="3"></textarea></label>
+            <label class="full-width">Technologies (comma separated)<input name="technologies"></label>
+            <div class="form-actions full-width"><button class="button primary" type="submit">Save project</button><button class="button secondary cancel-edit" type="button">Clear</button><span class="form-message"></span></div>
+          </form>
+        </div>
+        <div class="content-card"><h3>Saved projects</h3><div id="projects-list" class="record-list"></div></div>
+      </section>
+
+      <section id="section-skills" class="page-section" hidden>
+        <div class="content-card">
+          <div class="card-heading"><div><h2>Technical skills</h2><p class="muted">Group your skills by category.</p></div></div>
+          <form id="skills-form" class="form-grid data-form">
+            <input type="hidden" name="id">
+            <label>Category<input name="category" placeholder="Backend, Frontend, Database..." required></label>
+            <label>Skill name<input name="skill_name" placeholder="Java, Spring Boot..." required></label>
+            <div class="form-actions full-width"><button class="button primary" type="submit">Save skill</button><button class="button secondary cancel-edit" type="button">Clear</button><span class="form-message"></span></div>
+          </form>
+        </div>
+        <div class="content-card"><h3>Saved skills</h3><div id="skills-list" class="record-list"></div></div>
+      </section>
+
+      <section id="section-certifications" class="page-section" hidden>
+        <div class="content-card">
+          <div class="card-heading"><div><h2>Certifications</h2><p class="muted">Maintain your professional credentials.</p></div></div>
+          <form id="certifications-form" class="form-grid data-form">
+            <input type="hidden" name="id">
+            <label>Certification name<input name="name" required></label>
+            <label>Issuing organization<input name="issuer"></label>
+            <label>Issue date<input name="issue_date" type="date"></label>
+            <label>Expiry date<input name="expiry_date" type="date"></label>
+            <div class="form-actions full-width"><button class="button primary" type="submit">Save certification</button><button class="button secondary cancel-edit" type="button">Clear</button><span class="form-message"></span></div>
+          </form>
+        </div>
+        <div class="content-card"><h3>Saved certifications</h3><div id="certifications-list" class="record-list"></div></div>
+      </section>
+      <p id="global-message" class="global-message" role="status"></p>
+    </main>
+  </div>
+</body>
+</html>
