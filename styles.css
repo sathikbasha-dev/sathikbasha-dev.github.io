@@ -50,3 +50,26 @@
 @keyframes photo-float { 0%,100% { translate:0 0; } 50% { translate:0 -7px; } }
 @media(max-width:800px) { .profile-photo-card { width:min(72%,320px); } }
 @media(max-width:560px) { .hero-photo-wrap { height:330px; } .profile-photo-card { width:min(75%,280px); } }
+
+/* Clean, balanced hero portrait layout */
+.hero-photo-wrap { height:auto; min-height:440px; display:flex; align-items:center; justify-content:center; }
+.profile-photo-card {
+  width:min(100%,310px); padding:7px; margin:0;
+  border:1px solid rgba(154,174,230,.2); border-radius:20px;
+  background:#111a2e; box-shadow:0 22px 55px rgba(0,0,0,.28);
+  overflow:hidden;
+}
+.profile-photo { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 37%; border-radius:14px; }
+.profile-photo-card figcaption { display:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .profile-photo-card { animation:photo-enter .75s .1s both; }
+  .profile-photo-card:hover .profile-photo { transform:scale(1.015); }
+}
+@media(max-width:800px) {
+  .hero-photo-wrap { min-height:390px; }
+  .profile-photo-card { width:min(78%,300px); }
+}
+@media(max-width:560px) {
+  .hero-photo-wrap { min-height:350px; height:350px; }
+  .profile-photo-card { width:min(76%,270px); }
+}
