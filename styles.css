@@ -2,3 +2,28 @@
 @media (prefers-reduced-motion:no-preference){.hero-copy>*{animation:rise-in .75s both}.hero-copy>*:nth-child(2){animation-delay:.08s}.hero-copy>*:nth-child(3){animation-delay:.16s}.hero-copy>*:nth-child(4){animation-delay:.24s}.hero-visual{animation:soft-float 7s ease-in-out infinite}.orbit-a{animation:orbit-spin 28s linear infinite}.orbit-b{animation:orbit-spin 36s linear infinite reverse}.float-chip{animation:chip-float 4.5s ease-in-out infinite}.chip-kafka{animation-delay:.8s}.chip-react{animation-delay:1.5s}.ambient{animation:ambient-drift 16s ease-in-out infinite alternate}.skill-card,.project-card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}.skill-card:hover,.project-card:hover{transform:translateY(-7px);border-color:rgba(101,217,208,.48);box-shadow:0 18px 42px rgba(0,0,0,.22),0 0 24px rgba(101,217,208,.07)}.button{transition:transform .22s ease,box-shadow .22s ease}.button:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(101,217,208,.13)}.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.is-visible{opacity:1;transform:translateY(0)}}
 @keyframes rise-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes soft-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes orbit-spin{from{rotate:0deg}to{rotate:360deg}}@keyframes chip-float{0%,100%{translate:0 0}50%{translate:0 -8px}}@keyframes ambient-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(30px,22px,0) scale(1.12)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Extra polish: subtle motion across navigation, stats, timeline and project details */
+@media (prefers-reduced-motion: no-preference) {
+  .site-header { animation: header-drop .65s ease-out both; }
+  .brand-mark { transition: transform .25s ease, box-shadow .25s ease; }
+  .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.06); box-shadow: 0 0 22px rgba(101,217,208,.25); }
+  .nav a { position: relative; transition: color .22s ease; }
+  .nav a:not(.nav-cta)::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -7px; height: 1px; background: var(--cyan); transition: right .25s ease; }
+  .nav a:not(.nav-cta):hover::after { right: 0; }
+  .stats > div { transition: transform .25s ease, border-color .25s ease; }
+  .stats > div:hover { transform: translateY(-5px); }
+  .stats strong { display: inline-block; transition: transform .25s ease, text-shadow .25s ease; }
+  .stats > div:hover strong { transform: scale(1.07); text-shadow: 0 0 18px rgba(101,217,208,.25); }
+  .skill-icon, .project-number { transition: transform .25s ease, color .25s ease; }
+  .skill-card:hover .skill-icon, .project-card:hover .project-number { transform: translateY(-3px) scale(1.08); color: var(--cyan); }
+  .tags span { transition: border-color .22s ease, color .22s ease, transform .22s ease; }
+  .tags span:hover { transform: translateY(-2px); border-color: rgba(101,217,208,.55); color: var(--cyan); }
+  .timeline-item:before { animation: timeline-glow 3s ease-in-out infinite; }
+  .contact-section { transition: border-color .3s ease, box-shadow .3s ease; }
+  .contact-section:hover { border-color: rgba(101,217,208,.35); box-shadow: 0 18px 48px rgba(0,0,0,.16); }
+  .text-link { transition: color .2s ease, letter-spacing .2s ease; }
+  .text-link:hover { letter-spacing: .25px; }
+}
+@keyframes header-drop { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes timeline-glow { 0%,100% { box-shadow: 0 0 8px rgba(101,217,208,.38); } 50% { box-shadow: 0 0 17px rgba(101,217,208,.72); } }
