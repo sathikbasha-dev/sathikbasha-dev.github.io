@@ -89,3 +89,10 @@
 .chip-spring{left:-20%;top:52%;}
 @media(max-width:800px){.chip-spring{left:-20%;top:52%;}}
 @media(max-width:560px){.chip-spring{left:-20%;top:50%;}}
+
+/* Original floating-label positions: Java top-right, Spring Boot lower-left, React bottom-right */
+.chip-java{top:45px;right:8px}
+.chip-spring{top:auto;bottom:55px;left:0}
+.chip-react{top:auto;bottom:22px;right:35px}
+@media(max-width:800px){.chip-java{top:45px;right:8px}.chip-spring{top:auto;bottom:55px;left:0}.chip-react{top:auto;bottom:22px;right:35px}}
+@media(max-width:560px){.chip-java{top:45px;right:8px}.chip-spring{top:auto;bottom:55px;left:0}.chip-react{top:auto;bottom:22px;right:35px}}
